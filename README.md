@@ -6,6 +6,7 @@ marketplace and as plain skill folders you can upload to Claude.
 | Skill | What it does |
 |---|---|
 | [`visuals-generator`](plugins/devrel-skills/skills/visuals-generator/SKILL.md) | Turns a wireframe, a description, reference images or an article paragraph into a publication-ready diagram (PNG + SVG) in the house style, with a mandatory technical-accuracy and readability review. |
+| [`copy-writer`](plugins/devrel-skills/skills/copy-writer/SKILL.md) | Learns a platform's or an author's writing style from sample articles into a named, evidence-backed profile (`ingest`), then writes, rewrites or reviews pieces in that style (`use`, optionally layered: `akuity-blog+graz`). |
 
 ## Repository layout
 
@@ -18,12 +19,16 @@ devrel-skills/
 │       ├── .claude-plugin/
 │       │   └── plugin.json
 │       └── skills/
-│           └── visuals-generator/
-│               ├── SKILL.md      # entry point (frontmatter + workflow)
-│               ├── references/   # style guide, review checklist
-│               ├── scripts/      # visuals.py component library + renderer
-│               ├── examples/     # finished visuals + their generators
-│               └── assets/       # style references, official logos
+│           ├── visuals-generator/
+│           │   ├── SKILL.md      # entry point (frontmatter + workflow)
+│           │   ├── references/   # style guide, review checklist
+│           │   ├── scripts/      # visuals.py component library + renderer
+│           │   ├── examples/     # finished visuals + their generators
+│           │   └── assets/       # style references, official logos
+│           └── copy-writer/
+│               ├── SKILL.md      # ingest / use / review / list / show
+│               ├── references/   # analysis framework, profile template, review checklist
+│               └── scripts/      # text_stats.py style metrics (analyze, compare)
 ├── scripts/
 │   └── package-skill.sh          # zips a skill for upload to Claude
 ├── LICENSE
@@ -69,6 +74,21 @@ Update later with `/plugin marketplace update devrel-skills`.
 - Python 3 with Pillow
 - Chrome/Chromium (headless) **or** `pip install cairosvg`
 - The [Inter](https://rsms.me/inter/) font installed system-wide
+
+## Using copy-writer
+
+```text
+/copy-writer ingest platform akuity-blog source: <url> <url> ...
+/copy-writer ingest author graz source: <url> ...
+/copy-writer use akuity-blog write <idea>          # house voice only
+/copy-writer use akuity-blog+graz write <idea>     # platform structure, author voice
+/copy-writer review akuity-blog draft.md
+```
+
+Profiles are personal and never live in this repo: each user's Claude saves them in
+`~/.copy-writer/` (override with `COPY_WRITER_HOME`, or name a folder in the chat;
+`/copy-writer where` shows the one in use). Point it at a private repo or a synced
+folder if you want backup. `scripts/text_stats.py` needs only Python 3.
 
 ## Contributing
 

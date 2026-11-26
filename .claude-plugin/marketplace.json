@@ -11,7 +11,7 @@
     {
       "name": "devrel-skills",
       "source": "./plugins/devrel-skills",
-      "description": "DevRel skills bundle. Includes visuals-generator for article diagrams in the house style."
+      "description": "DevRel skills bundle. Includes visuals-generator for article diagrams in the house style and copy-writer for writing in a learned platform or author style."
     }
   ]
 }
