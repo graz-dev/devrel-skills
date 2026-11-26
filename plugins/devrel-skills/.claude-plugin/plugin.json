@@ -1,0 +1,13 @@
+{
+  "name": "devrel-skills",
+  "version": "0.1.0",
+  "description": "DevRel skills bundle. Includes visuals-generator for article diagrams in the house style.",
+  "author": {
+    "name": "Graziano Casto",
+    "url": "https://castograziano.com"
+  },
+  "homepage": "https://github.com/graz-dev/devrel-skills",
+  "repository": "https://github.com/graz-dev/devrel-skills",
+  "license": "MIT",
+  "keywords": ["devrel", "diagrams", "visuals", "technical-writing"]
+}

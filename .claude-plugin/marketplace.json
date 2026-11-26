@@ -1,0 +1,17 @@
+{
+  "name": "devrel-skills",
+  "owner": {
+    "name": "Graziano Casto",
+    "url": "https://github.com/graz-dev"
+  },
+  "metadata": {
+    "description": "Claude skills for Developer Relations work: visuals, content, community."
+  },
+  "plugins": [
+    {
+      "name": "devrel-skills",
+      "source": "./plugins/devrel-skills",
+      "description": "DevRel skills bundle. Includes visuals-generator for article diagrams in the house style."
+    }
+  ]
+}
