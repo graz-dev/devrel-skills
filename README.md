@@ -5,7 +5,7 @@ marketplace and as plain skill folders you can upload to Claude.
 
 | Skill | What it does |
 |---|---|
-| [`visuals-generator`](plugins/devrel-skills/skills/visuals-generator/SKILL.md) | Turns a wireframe, a description, reference images or an article paragraph into a publication-ready diagram (PNG + SVG) in the house style, with a mandatory technical-accuracy and readability review. |
+| [`visuals-generator`](plugins/devrel-skills/skills/visuals-generator/SKILL.md) | Turns a wireframe, a description, reference images or an article paragraph into a publication-ready diagram (PNG + SVG) in the house style or the Akuity brand, and anonymizes and annotates product screenshots, with a mandatory technical-accuracy and readability review. |
 | [`copy-writer`](plugins/devrel-skills/skills/copy-writer/SKILL.md) | Learns a platform's or an author's writing style from sample articles into a named, evidence-backed profile (`ingest`), then writes, rewrites or reviews pieces in that style (`use`, optionally layered: `akuity-blog+graz`). |
 
 ## Repository layout
@@ -21,10 +21,10 @@ devrel-skills/
 │       └── skills/
 │           ├── visuals-generator/
 │           │   ├── SKILL.md      # entry point (frontmatter + workflow)
-│           │   ├── references/   # style guide, review checklist
-│           │   ├── scripts/      # visuals.py component library + renderer
+│           │   ├── references/   # style guide, Akuity brand, screenshots, review checklist
+│           │   ├── scripts/      # visuals.py library + renderer, akuity_brand.py, screenshot_tools.py
 │           │   ├── examples/     # finished visuals + their generators
-│           │   └── assets/       # style references, official logos
+│           │   └── assets/       # style references, official logos, Lucide icons
 │           └── copy-writer/
 │               ├── SKILL.md      # ingest / use / review / list / show
 │               ├── references/   # analysis framework, profile template, review checklist

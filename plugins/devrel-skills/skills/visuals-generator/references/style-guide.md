@@ -5,6 +5,11 @@ The look comes from three reference images in `assets/style-references/`
 Look at them before the first draft of every visual. Match them exactly: same
 palette, same component shapes, same weight of text. Do not invent a new look.
 
+> **Akuity content uses the Akuity brand** (`brand-akuity.md`, `scripts/akuity_brand.py`):
+> same layouts, components and rules as below, but the press-kit palette, DM Sans,
+> Lucide icons and the Akuity logo rules replace the palette, typography and
+> glyph sections of this guide.
+
 ## Canvas
 
 - Width **2000 px**. Height follows the content (typically 900–1600).
@@ -98,6 +103,7 @@ Subtitles always go **under** the name, never inline next to it.
 - Generic glyphs (document, branch, sync arrows, cloud-download, person, gear,
   shield, globe, code brackets) are simple white strokes on a filled accent
   circle; see `examples/principles.py` and `examples/workflow.py`.
+  In the Akuity brand use Lucide icons with `lucide()` instead (see `brand-akuity.md`).
 - Logos sit in their original colours (Kubernetes blue, Git orange), not recoloured.
 
 ## Text rules

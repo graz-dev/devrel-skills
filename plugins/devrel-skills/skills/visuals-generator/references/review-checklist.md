@@ -1,7 +1,7 @@
 # Review checklist
 
-Run all three passes on **every** visual before delivering it, without being
-asked. Fix what you find, re-render, and re-check. Then report the review in the
+Run all passes on **every** visual before delivering it, without being
+asked (passes 4 and 5 when they apply). Fix what you find, re-render, and re-check. Then report the review in the
 delivery message (see SKILL.md, step 7).
 
 ## Pass 1: Technical correctness
@@ -72,3 +72,37 @@ dense areas with `crop()`.
 - [ ] Canvas cropped to content (no big empty band at the bottom).
 - [ ] SVG is valid: if the render shows "This page contains the following errors",
       it's almost always an unescaped `&`.
+- [ ] Labels don't overclaim: each label says no more than its source sentence
+      ("No need to expose the Kubernetes API" ≠ "Kubernetes API not exposed").
+
+## Pass 4: Brand (Akuity visuals)
+
+- [ ] Imported `akuity_brand`, not plain `visuals`; the render is in DM Sans
+      (compare a crop with `examples/akuity-*.png`; DM Sans must be installed:
+      `fc-list | grep -i "dm sans"`, else the script prints a warning).
+- [ ] Only press-kit colours (`AK_*`) and the derived tints in `brand-akuity.md`.
+      No house-style `#FF4B16` / `#4E3DDA` left (grep the SVG).
+- [ ] Zone colours match the other figures in the same article (orange = who
+      connects / workload, purple = Akuity, pale blue + dark purple = cluster).
+- [ ] Icons are Lucide, drawn with `lucide()` in the tile style; none hand-drawn.
+- [ ] The Akuity mark is the bundled artwork, untinted, not next to typed
+      "Akuity" as a fake full logo, not on a dark or busy background.
+- [ ] Panel titles: letter-spacing 4.
+
+## Pass 5: Screenshots (real UI captures)
+
+See `screenshots.md`.
+
+- [ ] The capture proves the claim in the text (the right feature, the right
+      data visible). If not, tell the user what's missing before annotating.
+- [ ] Whole UI kept (logo, navigation, tabs, page title); no collage of crops.
+- [ ] Every email, person's name, personal-looking repo/project/instance name,
+      org ID and token internal is blurred; zoom into each and confirm it's
+      illegible. Internal URLs removed.
+- [ ] IPs that the screenshot is meant to show are replaced with RFC 5737
+      addresses of the same length, in the UI font; no real IP left anywhere.
+- [ ] Nothing fabricated: values shown in the format the product really uses;
+      service accounts not dressed up as people; combined snippets titled "Example".
+- [ ] 1–2 highlight boxes on exactly what the caption names; labels don't hide
+      the highlighted content.
+- [ ] Flag anything that may need sign-off (e.g. a visible model name).

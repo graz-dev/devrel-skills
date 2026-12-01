@@ -1,6 +1,6 @@
 ---
 name: visuals-generator
-description: Create technical diagrams and article visuals (blog, docs, newsletter) in the DevRel house style — orange/purple palette, Inter, minimal English text — from a wireframe, a description, reference images, or the paragraph the image will sit next to. Use whenever the user asks to create, redo, restyle or fix a visual/diagram/figure/asset for an article, or asks which paragraphs need a visual. Always runs a technical-accuracy and ease-of-understanding review before delivering.
+description: Create technical diagrams and article visuals (blog, docs, newsletter) in the DevRel house style or in the Akuity brand (DM Sans, Akuity palette, Lucide icons), from a wireframe, a description, reference images, or the paragraph the image will sit next to; and anonymize and annotate product screenshots for articles. Use whenever the user asks to create, redo, restyle or fix a visual/diagram/figure/screenshot/asset for an article, or asks which paragraphs need a visual. Always runs a technical-accuracy and ease-of-understanding review before delivering.
 ---
 
 # Visuals generator
@@ -12,11 +12,16 @@ nothing misleading.
 Files in this skill:
 
 - `references/style-guide.md`: palette, typography, components, connector rules, layout patterns. **Read it every time before drawing.**
-- `references/review-checklist.md`: the mandatory three-pass review. **Run it every time before delivering.**
+- `references/brand-akuity.md`: the Akuity brand (press-kit palette, DM Sans, Lucide icons, logo rules, colour = zone mapping). **Read it for every visual that goes into Akuity content**; it overrides colour, type, icons and logo in the style guide.
+- `references/screenshots.md`: how to request, anonymize and annotate real product screenshots. **Read it whenever a visual is a screenshot.**
+- `references/review-checklist.md`: the mandatory review passes. **Run it every time before delivering.**
 - `scripts/visuals.py`: the component library (`Canvas`, panels, cards, arrows, logos, `fits()`, `render()`, `crop()`).
-- `examples/*.py` + `examples/*.png`: five finished visuals with their generators. Reuse their layouts.
-- `assets/style-references/`: the original style references. Look at them.
-- `assets/logos/`: official logos/mascots (Kubernetes, Kargo, Argo CD). The Git mark is in `visuals.GIT_PATH`.
+- `scripts/akuity_brand.py`: Akuity brand layer over `visuals.py` (`AK_*` colours, DM Sans, `lucide()`, `akuity_mark()`).
+- `scripts/screenshot_tools.py`: `blur_text()`, `replace_text()`, `segments()`, `highlight()`, `zoom()` for screenshots.
+- `examples/*.py` + `examples/*.png`: finished visuals with their generators (house style, plus `akuity_*.py` in the Akuity brand). Reuse their layouts.
+- `assets/style-references/`: the original house-style references, and `akuity-website-icons/` (how Akuity draws icons). Look at them.
+- `assets/logos/`: official logos/mascots (Kubernetes, Kargo, Argo CD, Akuity logomark). The Git mark is in `visuals.GIT_PATH`.
+- `assets/icons/lucide/`: bundled Lucide icons (ISC) for `lucide()`.
 
 ## Inputs
 
@@ -28,6 +33,16 @@ Any combination of the following. Use everything provided.
 - **Paragraph(s)**: the text the image sits next to. When present, this is the source of truth for content.
 
 If the user only pastes article text and asks where visuals are needed, do step 1b instead of drawing.
+
+**Brand.** Use the Akuity brand (`references/brand-akuity.md`, `from akuity_brand import *`)
+for anything published by Akuity (blog, docs, website, Akuity talks); the house
+style otherwise. If it isn't clear, ask. All figures of one article use the same
+brand and the same colour for the same zone.
+
+**Screenshot or diagram?** If the visual must prove that a product feature
+exists (a log line, an audit entry, a UI report), it's a screenshot: ask the
+user for it and follow `references/screenshots.md`. Draw a diagram only to
+explain structure or flow.
 
 ## Workflow
 
@@ -48,13 +63,16 @@ spatial or flow structure, responsibilities along a chain, comparisons of 2–3
 options, layered systems. Don't recommend visuals for bullet lists, short
 prose, or sections that link to a dedicated article. Suggest reusing existing
 assets when they already say the right thing. Keep the set small, and give for
-each: the section, why, and the layout pattern.
+each: the section, why, and the layout pattern (or, for a screenshot, where to
+find it in the UI and what must be visible).
 
 ### 2. Choose the layout
 
 Pick the pattern from the style guide's "Layout patterns" table that matches the
 content shape, and open the matching `examples/*.py` as a starting point. Map
-one colour per concept/zone (orange and purple first; teal only for a third).
+one colour per concept/zone (house style: orange and purple first, teal only for
+a third; Akuity brand: orange = who connects / workload, purple = Akuity,
+pale blue + dark purple = the customer's cluster).
 
 ### 3. Draft the text
 
@@ -79,8 +97,14 @@ every text that sits in a box. Embed logos with `c.logo(...)` / `c.git_logo(...)
 never hand-draw a logo or mascot. If a logo isn't bundled, ask for the official
 file and use a neutral glyph meanwhile.
 
-Rendering needs Chrome/Chromium (headless) or `cairosvg`, plus the Inter font
-installed. Check quickly with `fc-list | grep -i inter`.
+For the Akuity brand, replace the import with `from akuity_brand import *`
+and use `AK_*` colours, `lucide(c, "<icon>", x, y)` for icons and
+`akuity_mark(c, x, y)` for the logomark (never type "Akuity" next to it to fake
+the full logo).
+
+Rendering needs Chrome/Chromium (headless) or `cairosvg`, plus the font
+installed: Inter for the house style, DM Sans for the Akuity brand. Check with
+`fc-list | grep -i -E "inter|dm sans"`.
 
 ### 5. Look at it
 
@@ -90,14 +114,15 @@ clean. Crop the canvas height to the content.
 
 ### 6. Review (mandatory, unprompted)
 
-Run all three passes in `references/review-checklist.md`:
-**technical correctness**, **ease of understanding**, **visual QA**.
+Run all passes in `references/review-checklist.md`:
+**technical correctness**, **ease of understanding**, **visual QA**, plus
+**brand** (Akuity visuals) and **screenshots** (real UI captures).
 Apply fixes, re-render, re-check. Never skip this, even for "small" edits;
 re-run it after every revision the user asks for.
 
 ### 7. Deliver
 
-Send PNG + SVG together. In the reply (in the user's language), briefly:
+Send PNG + SVG together (screenshots: PNG only, at the original resolution, plus alt text). In the reply (in the user's language), briefly:
 
 1. how the visual maps the content (2–4 bullets, not a description of every box);
 2. **Review**: what you checked and what you changed because of it; for
@@ -117,3 +142,11 @@ Send PNG + SVG together. In the reply (in the user's language), briefly:
 - In comparisons, keep an arrow between options only if the text ranks them, and label the condition ("Split when teams block each other").
 - Official logos only; the hand-drawn Git logo was rejected.
 - When restyling a reference, keep what's correct, fix typos, and add the one label that removes ambiguity (e.g. "Commits each stage's desired state to Git").
+- Don't let a label claim more than the text: "No need to expose the Kubernetes API", not "Kubernetes API not exposed"; "Outbound connection", not "Outbound only".
+- Point an arrow at the thing the text names. An agent arrow ending on the Argo CD card read as "the agent only talks to Argo CD"; it now ends on the platform, between the Argo CD and Kargo cards.
+- A control that applies to one product sits on that product (web terminal lock inside the Argo CD card, not under both instances).
+- When the same pattern looks similar but works differently (OIDC token exchange vs agent federation), don't reuse one diagram for both.
+- Colour = actor for exchange arrows: the request arrow in the sender's colour, the response in the responder's. Avoid muddy cross-zone gradients.
+- Ask for missing official logos instead of approximating them; with the Akuity mark, keep it separate from typed text.
+- Don't decorate panel titles with icons; a user asked to remove one.
+- Screenshots: keep the whole UI (a collage of crops read as mock-ups), blur people and internal IDs, replace shown IPs with RFC 5737 addresses, and never present a service account as a human login.

@@ -6,6 +6,13 @@ used to depict the projects they belong to and remain the property of their owne
 - Kubernetes logo: The Linux Foundation / CNCF. See https://www.linuxfoundation.org/legal/trademark-usage
 - Argo CD mascot: Argo Project (CNCF)
 - Kargo mascot: Akuity
+- Akuity logomark (`akuity-mark.svg`): Akuity. Follow the logo rules at https://akuity.io/press-kit
 - Git logo (path in `scripts/visuals.py`): Jason Long, CC BY 3.0
 
+Files under `plugins/devrel-skills/skills/visuals-generator/assets/style-references/akuity-website-icons/`
+are Akuity website icons, included as style references only.
+
 They are not licensed under this repository's MIT license.
+
+Icons under `plugins/devrel-skills/skills/visuals-generator/assets/icons/lucide/`
+are from Lucide (https://lucide.dev), ISC licence; see the `LICENSE` file in that folder.
