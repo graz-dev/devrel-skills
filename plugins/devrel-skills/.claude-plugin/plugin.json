@@ -1,7 +1,7 @@
 {
   "name": "devrel-skills",
-  "version": "0.2.0",
-  "description": "DevRel skills bundle. Includes visuals-generator for article diagrams in the house style and copy-writer for writing in a learned platform or author style.",
+  "version": "0.3.0",
+  "description": "DevRel skills bundle. Includes visuals-generator for article diagrams in the house style, shorts-generator for social video clips from talks and webinars, and copy-writer for writing in a learned platform or author style.",
   "author": {
     "name": "Graziano Casto",
     "url": "https://castograziano.com"
@@ -16,6 +16,9 @@
     "technical-writing",
     "copywriting",
     "writing-style",
-    "style-profiles"
+    "style-profiles",
+    "video",
+    "shorts",
+    "subtitles"
   ]
 }

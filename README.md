@@ -6,6 +6,7 @@ marketplace and as plain skill folders you can upload to Claude.
 | Skill | What it does |
 |---|---|
 | [`visuals-generator`](plugins/devrel-skills/skills/visuals-generator/SKILL.md) | Turns a wireframe, a description, reference images or an article paragraph into a publication-ready diagram (PNG + SVG) in the house style or the Akuity brand, and anonymizes and annotates product screenshots, with a mandatory technical-accuracy and readability review. |
+| [`shorts-generator`](plugins/devrel-skills/skills/shorts-generator/SKILL.md) | Cuts short social clips (LinkedIn 4:5, Shorts/Reels 9:16, 1:1, 16:9) from a talk or webinar recording: transcript, clip shortlist, branded frame (Akuity or house style) with cards that light up when the speaker names them, word-highlighted subtitles, and a review of subtitles, speech and technical accuracy. |
 | [`copy-writer`](plugins/devrel-skills/skills/copy-writer/SKILL.md) | Learns a platform's or an author's writing style from sample articles into a named, evidence-backed profile (`ingest`), then writes, rewrites or reviews pieces in that style (`use`, optionally layered: `akuity-blog+graz`). |
 
 ## Repository layout
@@ -25,6 +26,12 @@ devrel-skills/
 │           │   ├── scripts/      # visuals.py library + renderer, akuity_brand.py, screenshot_tools.py
 │           │   ├── examples/     # finished visuals + their generators
 │           │   └── assets/       # style references, official logos, Lucide icons
+│           ├── shorts-generator/
+│           │   ├── SKILL.md      # workflow: transcribe, pick clips, build, review
+│           │   ├── references/   # formats, brand in video, clip selection, ASR fixes, review checklist
+│           │   ├── scripts/      # transcribe.py, tools.py, make_short.py (+ fonts.py, vendored visuals/akuity_brand)
+│           │   ├── examples/     # spec + frame of a finished clip
+│           │   └── assets/       # same logos and Lucide icons as visuals-generator
 │           └── copy-writer/
 │               ├── SKILL.md      # ingest / use / review / list / show
 │               ├── references/   # analysis framework, profile template, review checklist

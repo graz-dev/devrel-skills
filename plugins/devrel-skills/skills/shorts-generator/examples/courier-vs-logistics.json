@@ -1,0 +1,20 @@
+{
+  "video": "/path/to/202611 Akuity x DZone Live Webinar V1.mp4",
+  "words": "words.json",
+  "out": "04-courier-vs-logistics-linkedin-4x5.mp4",
+  "format": "4x5",
+  "brand": "akuity",
+  "keep": [[1608.5, 1658.6]],
+  "speaker": [60, 548, 364, 388],
+  "slide": null,
+  "title": "How is Kargo different from\n*Jenkins* or *GitHub Actions*?",
+  "cards": [
+    {"zone": "orange", "header": "JENKINS · GITHUB ACTIONS", "title": "The courier",
+     "desc": ["Delivers the parcel,", "then leaves"], "at": 1616.5},
+    {"zone": "purple", "header": "KARGO", "title": "The logistics system",
+     "desc": ["Tracks every parcel", "and what can move on"], "at": 1622.0, "logo": "kargo-mascot"}
+  ],
+  "footer": "akuity",
+  "fixes": {"cargo": "Kargo", "Cargo": "Kargo", "expection": "inspection", "synchronous": "asynchronous"},
+  "word_fixes": [[1619.91, "call"], [1647.91, "an"]]
+}
