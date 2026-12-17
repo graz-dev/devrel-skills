@@ -5,8 +5,8 @@ marketplace and as plain skill folders you can upload to Claude.
 
 | Skill | What it does |
 |---|---|
-| [`visuals-generator`](plugins/devrel-skills/skills/visuals-generator/SKILL.md) | Turns a wireframe, a description, reference images or an article paragraph into a publication-ready diagram (PNG + SVG) in the house style or the Akuity brand, and anonymizes and annotates product screenshots, with a mandatory technical-accuracy and readability review. |
-| [`shorts-generator`](plugins/devrel-skills/skills/shorts-generator/SKILL.md) | Cuts short social clips (LinkedIn 4:5, Shorts/Reels 9:16, 1:1, 16:9) from a talk or webinar recording: transcript, clip shortlist, branded frame (Akuity or house style) with cards that light up when the speaker names them, word-highlighted subtitles, and a review of subtitles, speech and technical accuracy. |
+| [`visuals-generator`](plugins/devrel-skills/skills/visuals-generator/SKILL.md) | Turns a wireframe, a description, reference images or an article paragraph into a publication-ready diagram (PNG + SVG) in the house style or the Akuity brand, builds the Cloud Native LA "Pods & Platform" event kit (logo, event cards, speaker cards) from a JSON spec, and anonymizes and annotates product screenshots, with a mandatory technical-accuracy and readability review. |
+| [`shorts-generator`](plugins/devrel-skills/skills/shorts-generator/SKILL.md) | Cuts short social clips (LinkedIn 4:5, Shorts/Reels 9:16, 1:1, 16:9) from a talk or webinar recording: transcript, clip shortlist, branded frame (Akuity, house style or Cloud Native LA) with cards that light up when the speaker names them, word-highlighted subtitles, and a review of subtitles, speech and technical accuracy. |
 | [`copy-writer`](plugins/devrel-skills/skills/copy-writer/SKILL.md) | Learns a platform's or an author's writing style from sample articles into a named, evidence-backed profile (`ingest`), then writes, rewrites or reviews pieces in that style (`use`, optionally layered: `akuity-blog+graz`). |
 
 ## Repository layout
@@ -23,15 +23,15 @@ devrel-skills/
 │           ├── visuals-generator/
 │           │   ├── SKILL.md      # entry point (frontmatter + workflow)
 │           │   ├── references/   # style guide, Akuity brand, screenshots, review checklist
-│           │   ├── scripts/      # visuals.py library + renderer, akuity_brand.py, screenshot_tools.py
+│           │   ├── scripts/      # visuals.py library + renderer, akuity_brand.py, cnla_brand.py + cnla_cards.py, screenshot_tools.py
 │           │   ├── examples/     # finished visuals + their generators
-│           │   └── assets/       # style references, official logos, Lucide icons
+│           │   └── assets/       # style references, official logos, Lucide icons, fonts (OFL)
 │           ├── shorts-generator/
 │           │   ├── SKILL.md      # workflow: transcribe, pick clips, build, review
 │           │   ├── references/   # formats, brand in video, clip selection, ASR fixes, review checklist
-│           │   ├── scripts/      # transcribe.py, tools.py, make_short.py (+ fonts.py, vendored visuals/akuity_brand)
+│           │   ├── scripts/      # transcribe.py, tools.py, make_short.py (+ fonts.py, vendored visuals/akuity_brand/cnla_brand)
 │           │   ├── examples/     # spec + frame of a finished clip
-│           │   └── assets/       # same logos and Lucide icons as visuals-generator
+│           │   └── assets/       # same logos, Lucide icons and fonts as visuals-generator
 │           └── copy-writer/
 │               ├── SKILL.md      # ingest / use / review / list / show
 │               ├── references/   # analysis framework, profile template, review checklist
@@ -80,7 +80,18 @@ Update later with `/plugin marketplace update devrel-skills`.
 
 - Python 3 with Pillow
 - Chrome/Chromium (headless) **or** `pip install cairosvg`
-- The [Inter](https://rsms.me/inter/) font installed system-wide
+- The [Inter](https://rsms.me/inter/) font installed system-wide (house style), DM Sans for the Akuity brand; the Cloud Native LA profile bundles its fonts
+
+## Cloud Native LA event kit
+
+```bash
+python3 plugins/devrel-skills/skills/visuals-generator/scripts/cnla_cards.py spec.json out/
+```
+
+The spec has the event title, date, time, time zone and the speakers (name, job title,
+company, photo); see `visuals-generator/examples/cnla_gitops_in_2027.json` and
+`visuals-generator/references/brand-cnla.md`. Clips of the same episodes use
+`"brand": "cnla"` in shorts-generator.
 
 ## Using copy-writer
 

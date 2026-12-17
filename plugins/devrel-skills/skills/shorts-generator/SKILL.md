@@ -1,6 +1,6 @@
 ---
 name: shorts-generator
-description: Cut short social video clips (LinkedIn, YouTube Shorts, Reels) from a talk or webinar recording, in the Akuity brand or the DevRel house style — speaker window, a branded title, visual cards that light up when the speaker names them, and word-highlighted subtitles. Use when the user asks to extract shorts, clips, highlights or social videos from a talk, webinar, livestream or recording, or to restyle or fix one. Always reviews subtitles, speech and technical accuracy before delivering.
+description: Cut short social video clips (LinkedIn, YouTube Shorts, Reels) from a talk or webinar recording, in the Akuity brand, the DevRel house style or the Cloud Native LA "Pods & Platform" brand — speaker window, a branded title, visual cards that light up when the speaker names them, and word-highlighted subtitles. Use when the user asks to extract shorts, clips, highlights or social videos from a talk, webinar, livestream or recording, or to restyle or fix one. Always reviews subtitles, speech and technical accuracy before delivering.
 ---
 
 # Shorts generator
@@ -10,22 +10,23 @@ feed: the best 25–60 seconds, the speaker, one branded visual that says what t
 speaker says, and subtitles you can read with the sound off.
 
 It shares the brand, palette, logos and review discipline of the
-`visuals-generator` skill (`scripts/visuals.py` and `scripts/akuity_brand.py` are
+`visuals-generator` skill (`scripts/visuals.py`, `scripts/akuity_brand.py` and `scripts/cnla_brand.py` are
 copies of that skill's libraries, `assets/` holds the same logos and Lucide
 icons). If you change one, change both.
 
 Files:
 
 - `references/formats.md`: which aspect ratio for which platform, and the layout of each. **Read it before asking the format.**
-- `references/brand-video.md`: how the Akuity brand and the house style apply to video (background, cards, subtitles, logo). **Read it every time.**
+- `references/brand-video.md`: how the Akuity brand, the house style and the Cloud Native LA brand apply to video (background, cards, subtitles, logo). **Read it every time.**
 - `references/clip-selection.md`: how to find clips and review the speech. **Read it before proposing clips.**
 - `references/asr-fixes.md`: known speech-recognition mistakes to fix in subtitles.
 - `references/review-checklist.md`: the mandatory review. **Run it before delivering.**
 - `scripts/transcribe.py`: word-level transcript (`words.json`, `transcript.txt`).
 - `scripts/tools.py`: `words` (exact cut points), `frames` (stills), `boxes` (webcam/slide tile positions).
 - `scripts/make_short.py`: from a JSON spec, builds the branded frames, mask, subtitles and the ffmpeg `render.sh`.
-- `scripts/fonts.py`: static bold DM Sans / Inter for libass (used by `make_short.py`).
-- `examples/courier-vs-logistics.json` + `examples/courier-vs-logistics.png`: a finished 4:5 LinkedIn clip. Start from it.
+- `scripts/fonts.py`: static bold DM Sans / Inter / Inter Tight for libass (used by `make_short.py`).
+- `scripts/cnla_brand.py`: the Cloud Native LA brand (copy of visuals-generator's; seal, sunset bands, bundled fonts in `assets/fonts/`).
+- `examples/courier-vs-logistics.json` + `examples/courier-vs-logistics.png`: a finished 4:5 LinkedIn clip. Start from it. `examples/cnla-gitops-in-2027.json`: the same in the Cloud Native LA brand.
 
 ## Inputs
 
@@ -64,7 +65,8 @@ time on visuals; if they're away, build the strongest one.
 Ask where it will be posted (see `references/formats.md`): LinkedIn → 4:5 is
 the default recommendation, Shorts/Reels/TikTok → 9:16. **Don't assume
 vertical.** Brand: Akuity for anything Akuity publishes or presents (webinars,
-Akuity talks), house style otherwise; ask if unclear.
+Akuity talks), `cnla` for the Pods & Platform episodes with Cloud Native LA,
+house style otherwise; ask if unclear.
 
 ### 4. Set exact cut points and crops
 

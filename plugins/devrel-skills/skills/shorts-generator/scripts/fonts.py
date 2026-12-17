@@ -11,7 +11,8 @@ fixed family name so the ASS style can reference it reliably.
 import os
 import shutil
 
-FAMILY = {"akuity": "DMSansVideo", "house": "InterVideo"}
+FAMILY = {"akuity": "DMSansVideo", "house": "InterVideo", "cnla": "InterTightVideo"}
+BUNDLED = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "fonts")
 ROOTS = ["/usr/share/fonts", "/usr/local/share/fonts", os.path.expanduser("~/.fonts"),
          os.path.expanduser("~/.local/share/fonts"), os.path.expanduser("~/Library/Fonts"), "/Library/Fonts"]
 
@@ -45,7 +46,9 @@ def ensure_font(brand, fontsdir):
     out = os.path.join(fontsdir, f"{family}-Bold.ttf")
     if os.path.exists(out):
         return fontsdir, family
-    if brand == "akuity":
+    if brand == "cnla":
+        f = TTFont(os.path.join(BUNDLED, "InterTight-Bold.ttf"))   # bundled, OFL
+    elif brand == "akuity":
         static = _find(lambda n: n in ("DMSans-Bold.ttf",))
         if static:
             f = TTFont(static)

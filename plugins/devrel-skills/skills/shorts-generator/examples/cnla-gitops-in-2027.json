@@ -1,0 +1,20 @@
+{
+  "video": "/path/to/Pods and Platform - GitOps in 2027.mp4",
+  "words": "words.json",
+  "out": "gitops-in-2027-sync-vs-promotion-4x5.mp4",
+  "format": "4x5",
+  "brand": "cnla",
+  "keep": [[812.4, 858.9]],
+  "speaker": [960, 120, 900, 840],
+  "slide": null,
+  "title": "What does *GitOps* look like\nin *2027*?",
+  "cards": [
+    {"zone": "purple", "header": "GITOPS TODAY", "title": "Sync",
+     "desc": ["Argo CD keeps the", "cluster in sync with Git"], "at": 818.2},
+    {"zone": "orange", "header": "GITOPS IN 2027", "title": "Promotion",
+     "desc": ["Who decides what moves,", "and when"], "at": 831.6}
+  ],
+  "footer": "cnla",
+  "fixes": {"cargo": "Kargo", "Cargo": "Kargo"},
+  "word_fixes": []
+}

@@ -34,6 +34,27 @@ For the user's personal content outside Akuity: light background
 colours (orange = source/"before", purple = target/"after"), black title with
 orange accents, no logo footer (`"footer": "none"`).
 
+## Cloud Native LA (`"brand": "cnla"`)
+
+For clips of the **Pods & Platform** episodes Graziano runs with Cloud Native
+LA. Same look as the event and speaker cards (`visuals-generator`,
+`references/brand-cnla.md`), so a clip posted next to the cards reads as the
+same series. `cnla_brand.py` is the same file as in visuals-generator.
+
+| Element | Value |
+|---|---|
+| Background | vertical gradient navy `#0E1A33` → `#16244A`, no glow |
+| Title | Inter Tight 800, white; accented words (product names, the two sides of a comparison, the year) in gold `#F7A541` |
+| Cards | cream `#F4F1EA`, radius 14; header band in the zone colour with white ALL-CAPS label |
+| Zone colours | `orange` `#F15A24`, `purple` (plum) `#5B2A6E`, `magenta` `#A8336C`, `blue` `#326CE5` (only for Kubernetes itself). Pick one per side of a comparison and keep it for the whole episode |
+| Speaker window | as in the other brands: rounded, faint white frame, no name tag |
+| Subtitles | Inter Tight Bold (bundled), white, navy outline, current word in gold `#F7A541` |
+| Footer | `"footer": "cnla"`: the Pods & Platform seal at the bottom centre and the five sunset bands along the bottom edge. No other logos (guests' companies included) unless the user gives an official file and asks |
+
+Episode clips are conversations: several speakers can talk in one clip. Crop
+the person who speaks for most of the clip, or split the clip where the
+speaker changes; don't leave a crop on someone who is silent.
+
 ## What goes in the visual
 
 - One message: the one the clip makes. If the speaker contrasts two things,

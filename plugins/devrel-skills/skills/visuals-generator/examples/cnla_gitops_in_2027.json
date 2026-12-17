@@ -1,0 +1,14 @@
+{
+  "series": "Pods & Platform",
+  "title": "GitOps in 2027",
+  "date": "2027-01-22",
+  "time": "18:00",
+  "timezone": "Europe/Rome",
+  "also_in": ["America/Los_Angeles"],
+  "location": "Online",
+  "speakers": [
+    {"name": "Graziano Casto", "job_title": "Developer Advocate", "company": "Akuity", "photo": null},
+    {"name": "Faisal Afzal", "photo": null},
+    {"name": "Artem Lajko", "photo": null}
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "name": "devrel-skills",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "DevRel skills bundle. Includes visuals-generator for article diagrams in the house style, shorts-generator for social video clips from talks and webinars, and copy-writer for writing in a learned platform or author style.",
   "author": {
     "name": "Graziano Casto",

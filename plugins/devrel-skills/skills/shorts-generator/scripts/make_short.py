@@ -18,7 +18,7 @@ Spec (see examples/courier-vs-logistics.json):
   "words": "words.json",                  # from transcribe.py
   "out": "courier-vs-logistics-4x5.mp4",
   "format": "4x5",                        # 4x5 | 1x1 | 9x16 | 16x9  (see references/formats.md)
-  "brand": "akuity",                      # akuity | house
+  "brand": "akuity",                      # akuity | house | cnla
   "keep": [[1608.5, 1631.0], [1635.2, 1658.6]],   # source seconds; >1 range = cut the gap
   "speaker": [60, 548, 364, 388],         # x, y, w, h crop of the speaker's webcam tile
   "slide": null,                          # optional crop of the slide; replaces the cards
@@ -29,7 +29,7 @@ Spec (see examples/courier-vs-logistics.json):
     {"zone": "purple", "header": "KARGO", "title": "The logistics system",
      "desc": ["Tracks every parcel", "and what can move on"], "at": 1622.1, "logo": "kargo-mascot"}
   ],
-  "footer": "akuity",                     # akuity (logomark chip) | none
+  "footer": "akuity",                     # akuity (logomark chip) | cnla (seal + sunset bands) | none
   "fixes": {"cargo": "Kargo", "Cargo": "Kargo"},   # whole-word replacements in the subtitles
   "word_fixes": [[1611.83, "call"]],      # replace the single word starting at that time
   "lowercase_ok": false
@@ -72,12 +72,19 @@ BRANDS = {
     "house": dict(bg=("#F5F5F5", "#FFFFFF"), glow=None, accent="#FF4B16", title="#000000",
                   orange="#FF4B16", purple="#4E3DDA", dark="#1A1A1A", sub_outline="#000000",
                   highlight="#FF4B16", font="Inter"),
+    # Cloud Native LA "Pods & Platform" (cnla_brand.py, references/brand-video.md)
+    "cnla": dict(bg=("#0E1A33", "#16244A"), glow=None, accent="#F7A541", title="#FFFFFF",
+                 orange="#F15A24", purple="#5B2A6E", magenta="#A8336C", blue="#326CE5",
+                 dark="#0E1A33", sub_outline="#0E1A33", highlight="#F7A541", font="Inter Tight",
+                 card="#F4F1EA", title_weight=800),
 }
 
 
 def lib(brand):
     if brand == "akuity":
         import akuity_brand as L
+    elif brand == "cnla":
+        import cnla_brand as L
     else:
         import visuals as L
     return L
@@ -128,9 +135,10 @@ def title_lines(c, text, F, B, x_center, S, L):
             f'<tspan fill="{B["accent"]}">{L.escape(p[1:-1])}</tspan>' if p.startswith("*") else L.escape(p)
             for p in parts if p)
         plain = re.sub(r"\*", "", line)
-        L.fits(plain, F["title_size"] * S, (F["W"] - 80) * S if F["cards_dir"] == "row" else F["cards"][2] * S, 700)
+        L.fits(plain, F["title_size"] * S, (F["W"] - 80) * S if F["cards_dir"] == "row" else F["cards"][2] * S,
+               B.get("title_weight", 700))
         c.add(f'<text x="{x_center * S}" y="{(F["title_y"] + i * F["title_lh"]) * S}" text-anchor="middle" '
-              f'font-size="{F["title_size"] * S}" font-weight="700" fill="{B["title"]}">{spans}</text>')
+              f'font-size="{F["title_size"] * S}" font-weight="{B.get("title_weight", 700)}" fill="{B["title"]}">{spans}</text>')
 
 
 def card(c, rect, cd, lit, F, B, S, L):
@@ -139,7 +147,7 @@ def card(c, rect, cd, lit, F, B, S, L):
     hs, ts, ds = F["card_text"]
     head_h = hs * 2
     c.add(f'<g opacity="{1 if lit else 0.28}">')
-    c.add(f'<rect x="{x * S}" y="{y * S}" width="{w * S}" height="{h * S}" rx="{14 * S}" fill="#fff" filter="url(#sh)"/>')
+    c.add(f'<rect x="{x * S}" y="{y * S}" width="{w * S}" height="{h * S}" rx="{14 * S}" fill="{B.get("card", "#fff")}" filter="url(#sh)"/>')
     c.add(f'<path d="M{x * S},{(y + 14) * S} a{14 * S},{14 * S} 0 0 1 {14 * S},{-14 * S} h{(w - 28) * S} '
           f'a{14 * S},{14 * S} 0 0 1 {14 * S},{14 * S} v{(head_h - 14) * S} h{-w * S} Z" fill="{col}"/>')
     c.text((x + w / 2) * S, (y + head_h * 0.68) * S, cd["header"], hs * S, 700, "#fff", "middle",
@@ -161,6 +169,12 @@ def card(c, rect, cd, lit, F, B, S, L):
 
 
 def footer(c, kind, F, B, S, L, x_center):
+    if kind == "cnla":
+        # sunset bands along the bottom edge + the Pods & Platform seal above them
+        L.bands_bottom(c, F["W"] * S, F["H"] * S, tuple(h * S for h in (4, 5, 6, 7, 8)), 3 * S)
+        d = 52
+        L.seal(c, (x_center - d / 2) * S, (F["footer_y"] + 2 - d / 2) * S, d * S)
+        return
     if kind != "akuity":
         return
     # Brand rule: the logomark never sits on a dark background -> white chip.
