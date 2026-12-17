@@ -1,8 +1,9 @@
 # Cloud Native LA brand ("Pods & Platform")
 
 Use this profile for the **Pods & Platform** online event series that Graziano
-runs with Cloud Native LA: the series logo, the event cards that announce an
-episode and one speaker card per guest. It is a template, not a diagram style:
+runs with Cloud Native LA: the event cards that announce an episode and one
+speaker card per guest. The series logo (the round seal) already exists: the
+cards draw it, but don't produce it as a separate deliverable. It is a template, not a diagram style:
 the layout is fixed and `scripts/cnla_cards.py` builds every card from a short
 JSON spec. Don't redesign the cards per event; change the spec.
 
@@ -52,9 +53,8 @@ Output (PNG + SVG each, SVGs embed the fonts so they open the same anywhere):
 | `event-1200x627` | 1200×627 | LinkedIn / X post image, Meetup / Luma banner |
 | `event-1080x1080` | 1080×1080 | square post, Instagram, carousel cover |
 | `speaker-<name>` | 1080×1080 | one per speaker, for their own announcement post |
-| `logo-360`, `logo-1080` | square | series logo (360 is the size the event platforms ask for) |
 
-`--only event,square,speakers,logo` rebuilds a subset.
+`--only event,square,speakers` rebuilds a subset.
 
 ## The date line
 
@@ -71,7 +71,7 @@ Output (PNG + SVG each, SVGs embed the fonts so they open the same anywhere):
 
 | Element | Value |
 |---|---|
-| Ground | navy `CN_NAVY` `#0E1A33`; the standalone logo sits on cream `#F4F1EA` |
+| Ground | navy `CN_NAVY` `#0E1A33` |
 | Sunset bands | plum `#5B2A6E`, magenta `#A8336C`, red `#E0484F`, orange `#F15A24`, gold `#F7A541`, top to bottom, separated by navy gaps; along the bottom edge of every card |
 | Logo | the round seal (`seal()`): navy ring with "PODS & PLATFORM ✦ CLOUD NATIVE LOS ANGELES ✦", official Kubernetes logo over the sunset bands. Use the bundled `kubernetes.png`, never redraw it |
 | Title type | Inter Tight 800, tight tracking (−3.5 %), white |

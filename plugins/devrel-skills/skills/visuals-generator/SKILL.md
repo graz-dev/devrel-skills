@@ -1,6 +1,6 @@
 ---
 name: visuals-generator
-description: Create technical diagrams and article visuals (blog, docs, newsletter) in the DevRel house style or in the Akuity brand (DM Sans, Akuity palette, Lucide icons), from a wireframe, a description, reference images, or the paragraph the image will sit next to; and anonymize and annotate product screenshots for articles. Also builds the Cloud Native LA "Pods & Platform" event kit (series logo, event cards, speaker cards) from an event title, date and speakers. Use whenever the user asks to create, redo, restyle or fix a visual/diagram/figure/screenshot/asset for an article, asks which paragraphs need a visual, or asks for Cloud Native LA / Pods & Platform event or speaker cards. Always runs a technical-accuracy and ease-of-understanding review before delivering.
+description: Create technical diagrams and article visuals (blog, docs, newsletter) in the DevRel house style or in the Akuity brand (DM Sans, Akuity palette, Lucide icons), from a wireframe, a description, reference images, or the paragraph the image will sit next to; and anonymize and annotate product screenshots for articles. Also builds the Cloud Native LA "Pods & Platform" event cards and speaker cards from an event title, date and speakers. Use whenever the user asks to create, redo, restyle or fix a visual/diagram/figure/screenshot/asset for an article, asks which paragraphs need a visual, or asks for Cloud Native LA / Pods & Platform event or speaker cards. Always runs a technical-accuracy and ease-of-understanding review before delivering.
 ---
 
 # Visuals generator
@@ -13,13 +13,13 @@ Files in this skill:
 
 - `references/style-guide.md`: palette, typography, components, connector rules, layout patterns. **Read it every time before drawing.**
 - `references/brand-akuity.md`: the Akuity brand (press-kit palette, DM Sans, Lucide icons, logo rules, colour = zone mapping). **Read it for every visual that goes into Akuity content**; it overrides colour, type, icons and logo in the style guide.
-- `references/brand-cnla.md`: the Cloud Native LA "Pods & Platform" event kit (seal logo, event cards, speaker cards, date line rules). **Read it for any CNLA / Pods & Platform card**; it replaces the workflow below with `scripts/cnla_cards.py`.
+- `references/brand-cnla.md`: the Cloud Native LA "Pods & Platform" event kit (event cards, speaker cards, date line rules). **Read it for any CNLA / Pods & Platform card**; it replaces the workflow below with `scripts/cnla_cards.py`.
 - `references/screenshots.md`: how to request, anonymize and annotate real product screenshots. **Read it whenever a visual is a screenshot.**
 - `references/review-checklist.md`: the mandatory review passes. **Run it every time before delivering.**
 - `scripts/visuals.py`: the component library (`Canvas`, panels, cards, arrows, logos, `fits()`, `render()`, `crop()`).
 - `scripts/akuity_brand.py`: Akuity brand layer over `visuals.py` (`AK_*` colours, DM Sans, `lucide()`, `akuity_mark()`).
 - `scripts/cnla_brand.py`: CNLA brand layer over `visuals.py` (`CN_*` colours, bundled Inter Tight / JetBrains Mono, `seal()`, `bands()`, `photo()`).
-- `scripts/cnla_cards.py`: builds the CNLA event and speaker cards and the logo from a JSON spec.
+- `scripts/cnla_cards.py`: builds the CNLA event and speaker cards from a JSON spec.
 - `scripts/screenshot_tools.py`: `blur_text()`, `replace_text()`, `segments()`, `highlight()`, `zoom()` for screenshots.
 - `examples/*.py` + `examples/*.png`: finished visuals with their generators (house style, plus `akuity_*.py` in the Akuity brand). Reuse their layouts. `cnla_gitops_in_2027.json` + `cnla-*.png`: the CNLA kit for one episode.
 - `assets/style-references/`: the original house-style references, and `akuity-website-icons/` (how Akuity draws icons). Look at them.

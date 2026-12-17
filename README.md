@@ -5,7 +5,7 @@ marketplace and as plain skill folders you can upload to Claude.
 
 | Skill | What it does |
 |---|---|
-| [`visuals-generator`](plugins/devrel-skills/skills/visuals-generator/SKILL.md) | Turns a wireframe, a description, reference images or an article paragraph into a publication-ready diagram (PNG + SVG) in the house style or the Akuity brand, builds the Cloud Native LA "Pods & Platform" event kit (logo, event cards, speaker cards) from a JSON spec, and anonymizes and annotates product screenshots, with a mandatory technical-accuracy and readability review. |
+| [`visuals-generator`](plugins/devrel-skills/skills/visuals-generator/SKILL.md) | Turns a wireframe, a description, reference images or an article paragraph into a publication-ready diagram (PNG + SVG) in the house style or the Akuity brand, builds the Cloud Native LA "Pods & Platform" event and speaker cards from a JSON spec, and anonymizes and annotates product screenshots, with a mandatory technical-accuracy and readability review. |
 | [`shorts-generator`](plugins/devrel-skills/skills/shorts-generator/SKILL.md) | Cuts short social clips (LinkedIn 4:5, Shorts/Reels 9:16, 1:1, 16:9) from a talk or webinar recording: transcript, clip shortlist, branded frame (Akuity, house style or Cloud Native LA) with cards that light up when the speaker names them, word-highlighted subtitles, and a review of subtitles, speech and technical accuracy. |
 | [`copy-writer`](plugins/devrel-skills/skills/copy-writer/SKILL.md) | Learns a platform's or an author's writing style from sample articles into a named, evidence-backed profile (`ingest`), then writes, rewrites or reviews pieces in that style (`use`, optionally layered: `akuity-blog+graz`). |
 

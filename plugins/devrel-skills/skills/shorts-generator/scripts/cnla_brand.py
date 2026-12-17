@@ -10,7 +10,7 @@ What it changes, globally, for every Canvas created after the import:
 
 What it adds:
 - the CNLA palette (CN_* constants and BANDS, the five sunset bands);
-- seal(): the "Pods & Platform" logo (round seal, Kubernetes logo, sunset bands);
+- seal(): the "Pods & Platform" seal drawn inside the cards (round seal, Kubernetes logo, sunset bands);
 - bands(): the sunset-band strip used at the bottom of every card;
 - photo(): a speaker photo cropped into a circle;
 - mono(), title_fit(), wrap(): text helpers for the mono labels and big titles.

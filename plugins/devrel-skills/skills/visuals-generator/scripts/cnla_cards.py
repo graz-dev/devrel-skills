@@ -1,12 +1,12 @@
 """Cloud Native LA "Pods & Platform" social cards, from one JSON spec.
 
-    python3 cnla_cards.py <spec.json> <out-dir> [--only event,square,speakers,logo]
+    python3 cnla_cards.py <spec.json> <out-dir> [--only event,square,speakers]
 
 Writes PNG + SVG for each card into <out-dir>:
   event-1200x627    LinkedIn / X link-style card: seal, title, date line, speakers
   event-1080x1080   square card: seal on top, title, date line, one column per speaker
   speaker-<slug>    one 1080x1080 card per speaker: big photo, name, role, event
-  logo-360 / logo-1080   the seal on cream (360 is the series logo size; 1080 for print/slides)
+(The series logo itself already exists and is not regenerated here.)
 
 Spec (see examples/cnla_gitops_in_2027.json):
 {
@@ -215,12 +215,6 @@ def speaker_card(spec, sp, base):
     return c
 
 
-def logo(size):
-    c = Canvas(size, size)
-    seal(c, 0, 0, size, ground=CN_CREAM)
-    return c
-
-
 # ------------------------------------------------------------------ main
 def save(c, out_dir, name):
     svg = c.save(os.path.join(out_dir, name + ".svg"))
@@ -251,9 +245,6 @@ def main():
     if not only or "speakers" in only:
         for sp in spec["speakers"]:
             save(speaker_card(spec, sp, base), out_dir, f"speaker-{slug(sp['name'])}")
-    if not only or "logo" in only:
-        save(logo(360), out_dir, "logo-360")
-        save(logo(1080), out_dir, "logo-1080")
 
 
 if __name__ == "__main__":
