@@ -1,0 +1,12 @@
+{
+  "event": "GitOps in Practice 2027",
+  "format": "Online webinar",
+  "title": "Kargo Promotion Beyond Argo CD",
+  "date": "Wed, January 20",
+  "time": "6:00 PM CET · 9:00 AM PT",
+  "location": "",
+  "motif": "online",
+  "speakers": [
+    {"name": "Graziano Casto", "role": "Developer Advocate, Akuity", "photo": "photos/graziano.jpg", "focus": [0.44, 0.0]}
+  ]
+}

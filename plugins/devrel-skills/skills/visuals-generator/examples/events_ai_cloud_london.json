@@ -1,0 +1,12 @@
+{
+  "event": "AI & Cloud London",
+  "format": "In-person talk",
+  "title": "Everyone has a platform\nuntil fifty teams\nneed to ship",
+  "date": "Wed, January 13",
+  "time": "6:00 PM GMT",
+  "location": "London",
+  "motif": "london",
+  "speakers": [
+    {"name": "Graziano Casto", "role": "Developer Advocate, Akuity", "photo": "photos/graziano.jpg", "focus": [0.44, 0.0]}
+  ]
+}

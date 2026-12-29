@@ -5,7 +5,7 @@ marketplace and as plain skill folders you can upload to Claude.
 
 | Skill | What it does |
 |---|---|
-| [`visuals-generator`](plugins/devrel-skills/skills/visuals-generator/SKILL.md) | Turns a wireframe, a description, reference images or an article paragraph into a publication-ready diagram (PNG + SVG) in the house style or the Akuity brand, builds the Cloud Native LA "Pods & Platform" event and speaker cards from a JSON spec, and anonymizes and annotates product screenshots, with a mandatory technical-accuracy and readability review. |
+| [`visuals-generator`](plugins/devrel-skills/skills/visuals-generator/SKILL.md) | Turns a wireframe, a description, reference images or an article paragraph into a publication-ready diagram (PNG + SVG) in the house style or the Akuity brand, builds the Cloud Native LA "Pods & Platform" event and speaker cards and events-card speaker banners for talks, webinars and panels from a JSON spec, and anonymizes and annotates product screenshots, with a mandatory technical-accuracy and readability review. |
 | [`shorts-generator`](plugins/devrel-skills/skills/shorts-generator/SKILL.md) | Cuts short social clips (LinkedIn 4:5, Shorts/Reels 9:16, 1:1, 16:9) from a talk or webinar recording: transcript, clip shortlist, branded frame (Akuity, house style or Cloud Native LA) with cards that light up when the speaker names them, word-highlighted subtitles, and a review of subtitles, speech and technical accuracy. |
 | [`copy-writer`](plugins/devrel-skills/skills/copy-writer/SKILL.md) | Learns a platform's or an author's writing style from sample articles into a named, evidence-backed profile (`ingest`), then writes, rewrites or reviews pieces in that style (`use`, optionally layered: `akuity-blog+graz`). |
 
@@ -23,7 +23,7 @@ devrel-skills/
 │           ├── visuals-generator/
 │           │   ├── SKILL.md      # entry point (frontmatter + workflow)
 │           │   ├── references/   # style guide, Akuity brand, screenshots, review checklist
-│           │   ├── scripts/      # visuals.py library + renderer, akuity_brand.py, cnla_brand.py + cnla_cards.py, screenshot_tools.py
+│           │   ├── scripts/      # visuals.py library + renderer, akuity_brand.py, cnla_brand.py + cnla_cards.py, events_cards.py + events_motifs.py, screenshot_tools.py
 │           │   ├── examples/     # finished visuals + their generators
 │           │   └── assets/       # style references, official logos, Lucide icons, fonts (OFL)
 │           ├── shorts-generator/
@@ -92,6 +92,21 @@ The spec has the event title, date, time, time zone and the speakers (name, job 
 company, photo); see `visuals-generator/examples/cnla_gitops_in_2027.json` and
 `visuals-generator/references/brand-cnla.md`. Clips of the same episodes use
 `"brand": "cnla"` in shorts-generator.
+
+
+## Events-card banners
+
+Speaker banners (1920x1080) for any talk, webinar or panel, in a neutral palette
+with orange, with layouts for 1, 2 and 3–6 speakers and a line-art city skyline
+(London, Barcelona) or an online motif:
+
+```bash
+python3 plugins/devrel-skills/skills/visuals-generator/scripts/events_cards.py spec.json out/
+```
+
+The spec holds event, format, title, date, time, location and speakers (name,
+role, photo); see `visuals-generator/examples/events_*.json` and
+`visuals-generator/references/brand-events.md`. Add a city in `events_motifs.py`.
 
 ## Using copy-writer
 

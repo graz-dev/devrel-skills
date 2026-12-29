@@ -1,0 +1,12 @@
+{
+  "event": "ArgoCon Europe",
+  "format": "Talk",
+  "title": "Argo CD deploys. Who promotes?",
+  "date": "Mon, March 15",
+  "time": "2:00 PM CET",
+  "location": "Barcelona",
+  "motif": "barcelona",
+  "speakers": [
+    {"name": "Graziano Casto", "role": "Developer Advocate, Akuity", "photo": "photos/graziano.jpg", "focus": [0.44, 0.0]}
+  ]
+}

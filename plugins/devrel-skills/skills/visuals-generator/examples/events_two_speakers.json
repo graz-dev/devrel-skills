@@ -1,0 +1,13 @@
+{
+  "event": "KubeCon Europe co-located",
+  "format": "Talk",
+  "title": "Health Checks Don't Speak Tokens",
+  "date": "Mon, March 15",
+  "time": "Time TBA",
+  "location": "Barcelona",
+  "motif": "barcelona",
+  "speakers": [
+    {"name": "Graziano Casto", "role": "Developer Advocate, Akuity", "photo": "photos/graziano.jpg", "focus": [0.44, 0.0]},
+    {"name": "Julia Furst Morgado", "role": "Dash0", "photo": null}
+  ]
+}
