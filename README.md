@@ -8,6 +8,7 @@ marketplace and as plain skill folders you can upload to Claude.
 | [`visuals-generator`](plugins/devrel-skills/skills/visuals-generator/SKILL.md) | Turns a wireframe, a description, reference images or an article paragraph into a publication-ready diagram (PNG + SVG) in the house style or the Akuity brand, builds the Cloud Native LA "Pods & Platform" event and speaker cards and events-card speaker banners for talks, webinars and panels from a JSON spec, and anonymizes and annotates product screenshots, with a mandatory technical-accuracy and readability review. |
 | [`shorts-generator`](plugins/devrel-skills/skills/shorts-generator/SKILL.md) | Cuts short social clips (LinkedIn 4:5, Shorts/Reels 9:16, 1:1, 16:9) from a talk or webinar recording: transcript, clip shortlist, branded frame (Akuity, house style or Cloud Native LA) with cards that light up when the speaker names them, word-highlighted subtitles, and a review of subtitles, speech and technical accuracy. |
 | [`copy-writer`](plugins/devrel-skills/skills/copy-writer/SKILL.md) | Learns a platform's or an author's writing style from sample articles into a named, evidence-backed profile (`ingest`), then writes, rewrites or reviews pieces in that style (`use`, optionally layered: `akuity-blog+graz`). |
+| [`cfp-writer`](plugins/devrel-skills/skills/cfp-writer/SKILL.md) | Researches a topic you choose (the event's CFP and the wider community), checks the evidence behind the talk, drafts a story-driven proposal, has a separate agent review it as a program committee member, and checks it against past submissions in your vault (read-only). |
 
 ## Repository layout
 
@@ -32,6 +33,10 @@ devrel-skills/
 │           │   ├── scripts/      # transcribe.py, tools.py, make_short.py (+ fonts.py, vendored visuals/akuity_brand/cnla_brand)
 │           │   ├── examples/     # spec + frame of a finished clip
 │           │   └── assets/       # same logos, Lucide icons and fonts as visuals-generator
+│           ├── cfp-writer/
+│           │   ├── SKILL.md
+│           │   ├── references/   # scout, evidence gate, draft guide, reviewer brief, portfolio
+│           │   └── scripts/      # vault reader, schedule reader, draft checks
 │           └── copy-writer/
 │               ├── SKILL.md      # ingest / use / review / list / show
 │               ├── references/   # analysis framework, profile template, review checklist
@@ -122,6 +127,22 @@ Profiles are personal and never live in this repo: each user's Claude saves them
 `~/.copy-writer/` (override with `COPY_WRITER_HOME`, or name a folder in the chat;
 `/copy-writer where` shows the one in use). Point it at a private repo or a synced
 folder if you want backup. `scripts/text_stats.py` needs only Python 3.
+
+## Using cfp-writer
+
+```text
+/cfp-writer new <topic> for <event or CFP url>   # scout, gate, draft, blind review, portfolio
+/cfp-writer scout <topic> [for <event>]          # research and three angles only
+/cfp-writer review <text, file or talk> for <event>
+/cfp-writer adapt <existing talk> for <event>
+/cfp-writer portfolio <event>
+/cfp-writer history [<topic or talk>]
+```
+
+You choose the topic; the skill never suggests one. Talks, submissions and outcomes
+are read from an Obsidian vault with `work/cfp` and `work/talks` folders (format in
+`cfp-writer/references/portfolio.md`) and never written. Name the vault in the chat,
+connect its folder, or set `CFP_WRITER_VAULT`. The scripts need only Python 3.
 
 ## Contributing
 
